@@ -20,6 +20,9 @@ def crearIndices(tabla):
             indice += "1"
         indice += "0"
         tabla[i]=(tabla[i][0],indice)
+<<<<<<< HEAD
+    return tabla
+=======
     return tabla
 
 def escriu_MKI (arxiu: str, nom: str, taula: list, dades: bytearray):
@@ -39,3 +42,4 @@ def escriu_MKI (arxiu: str, nom: str, taula: list, dades: bytearray):
         
         arxiu_MKI.write(struct.pack("H", len(b_dades)))
         arxiu_MKI.write(b_dades)
+>>>>>>> 43f1a96da5c96d280eae97864d4c15c41e99bba6
