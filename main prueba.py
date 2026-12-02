@@ -1,38 +1,22 @@
-from utils.lib1 import * 
+from utils.lib2 import * 
 
-## crear tabla ##
-
-texto = leerArchivo("Archivos de prueba/archivo_texto_10MB.txt")
+texto = leerArchivo("Archivos de prueba/archivo_texto.txt")
 tabla = crearTabla(texto)
 
 ## comprimir texto ##
-
-lista =list(texto)
-textoComprimido = ''
-
-for i in lista:
-    for caracter, indice in tabla:
-        if caracter == i:
-            textoComprimido += str(indice)
-
-escriu_MKI("Archivos de prueba/archivo comprimido.MKI","nombre del archivo",tabla,textoComprimido)
-
-
+textoComprimido = comprimirTexto(texto, tabla)
+escriu_MKI("Archivos de prueba/archivo comprimido.MKI", "nombre del archivo", tabla, textoComprimido)
 
 ## descomprimir texto ##
+# Ahora se descomprime lo que se LEE del archivo (antes se usaba la variable en memoria)
+ruta, taula, bitsLeidos = llegir_MKI("Archivos de prueba/archivo comprimido.MKI")
+textoDescomprimido = descomprimirTexto(bitsLeidos, taula)
 
-ruta, taula, b_dadesllegir_MKI= llegir_MKI("Archivos de prueba/archivo comprimido.MKI")
+guardarArchivoDescomprimido(textoDescomprimido, "Archivos de prueba/descomprimido de pruebas.txt")
 
-lista = list(textoComprimido)
-textoDescomprimido = ''
-n = 0
-for i in lista:
-    if i == '0':
-        textoDescomprimido += tabla[n][0]
-        n = 0
-    else:
-        n += 1
-        
-guardarArchivoDescomprimido(textoDescomprimido,'Archivos de prueba/descomprimido de pruebas.txt')
+
+
+
+
 
 
