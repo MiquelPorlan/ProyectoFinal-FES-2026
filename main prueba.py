@@ -1,22 +1,17 @@
-from utils.lib2 import * 
+from utils.lib3 import * 
 
-texto = leerArchivo("Archivos de prueba/archivo_texto.txt")
-tabla = crearTabla(texto)
-
-## comprimir texto ##
-textoComprimido = comprimirTexto(texto, tabla)
-escriu_MKI("Archivos de prueba/archivo comprimido.MKI", "nombre del archivo", tabla, textoComprimido)
-
-## descomprimir texto ##
-# Ahora se descomprime lo que se LEE del archivo (antes se usaba la variable en memoria)
-ruta, taula, bitsLeidos = llegir_MKI("Archivos de prueba/archivo comprimido.MKI")
-textoDescomprimido = descomprimirTexto(bitsLeidos, taula)
-
-guardarArchivoDescomprimido(textoDescomprimido, "Archivos de prueba/descomprimido de pruebas.txt")
-
-
-
-
-
-
-
+opcion = True
+carpetaProyecto = 'Archivos de prueba/'
+if opcion:
+    datos = leerArchivo( 'Archivos de prueba/archivo_texto.txt' )
+    tabla = crearTabla(datos)
+    
+    datosComprimidos = comprimirTexto(tabla, datos)
+    
+    escriu_MKI('Archivos de prueba/comprimido.MKI','Archivos de prueba/descomprimido.txt', tabla, datosComprimidos)
+#else: 
+    
+    ruta, tabla, datos = llegir_MKI('Archivos de prueba/comprimido.MKI')
+    datosDescomprimidos = descomprimir(tabla, datos)
+    with open(ruta, 'wb') as file:
+        file.write(datosDescomprimidos)
