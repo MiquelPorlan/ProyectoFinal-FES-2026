@@ -6,3 +6,5 @@ tkinter:https://docs.python.org/es/3/library/tkinter.html#module-tkinter
 		https://docs.python.org/3/library/tkinter.messagebox.html
 
 		https://www.geeksforgeeks.org/python/python-tkinter-toplevel-widget/
+
+heapq:	https://docs.python.org/es/3.9/library/heapq.html
