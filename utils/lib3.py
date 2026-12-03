@@ -39,4 +39,63 @@ def crearTabla(datos):
             tabla.append((rama, codigo))                        # se guarda el final con su codigo
     
     return tabla
-            
+
+def comprimirTexto(tabla, datos):
+    datosComprimidos = ''
+    codigos = [""] * 256                  # crea una lista con 256 opciones, las mismas qu ¡e posibles simbolos tenemos
+    for simbolo, codigo in tabla:         # recorre nuestra tabla y cologa nuestro, indice como un codigo de la posicion a la que equivale ese byte
+        codigos[simbolo] = codigo
+    datosComprimidos = "".join(map(codigos.__getitem__, datos)) 
+                # la funcion map hace lo anterior de forma mas eficiente, lo que ahorra tiempo
+                # tambien usamos join para unir los valores que nos devuelve la funcion map a una cadena vacia.           
+    return datosComprimidos
+
+def descomprimir(tabla, datos):
+    inverso = {codigo: simbolo for simbolo, codigo in tabla} #convierte la tabla en un diccionario con el formato --> {codigo: simbolo}
+
+    salida = bytearray()                        # salida de bytes recombertidos 
+    temp = ''                                   # variable temporal que va leyendo el simbolo hsat que coincide con alguno de la tabla, al ser todos diferentes no puede haber confusion de simbolos
+    for bit in datos:                           # recorre la cadena de datos comprimidos bit a bit
+            temp += bit                         # va guardando los valores que lee en una varible temporal 
+            if temp in inverso:                 # si el valor que se esta guardando coincide con algun item del diccionario
+                salida.append(inverso[temp])    # añade el valor del diccionario a la salida
+                temp = ""                       # devuelve la variable temporal a vacio para leer de nuevo el siguiente codigo
+    return salida
+
+def escriu_MKI(arxiu: str, nom: str, taula: list, dades: str):
+    b_ruta = nom.encode("utf-8")
+    b_taula = str(taula).encode("utf-8")
+
+    # Empaquetamos los bits en bytes reales (8 bits = 1 byte)
+    n_bits = len(dades)
+    b_dades = int(dades, 2).to_bytes((n_bits + 7) // 8, "big") if n_bits else b""
+
+    with open(arxiu, "wb") as arxiu_MKI:
+        arxiu_MKI.write(b"MKI")
+
+        arxiu_MKI.write(struct.pack("I", len(b_ruta)))
+        arxiu_MKI.write(b_ruta)
+
+        arxiu_MKI.write(struct.pack("I", len(b_taula)))
+        arxiu_MKI.write(b_taula)
+
+        arxiu_MKI.write(struct.pack("Q", n_bits))   # nº de bits válidos (el último byte puede ir incompleto)
+        arxiu_MKI.write(b_dades)
+        
+def llegir_MKI(arxiu: str):
+    with open(arxiu, "rb") as arxiu_MKI:
+        if arxiu_MKI.read(3) != b"MKI":
+            raise ValueError("El fitxer no es un arxiu MKI vàlid")
+
+        l_ruta = struct.unpack("I", arxiu_MKI.read(4))[0]
+        ruta = arxiu_MKI.read(l_ruta).decode("utf-8")
+
+        l_taula = struct.unpack("I", arxiu_MKI.read(4))[0]
+        b_taula = ast.literal_eval(arxiu_MKI.read(l_taula).decode("utf-8"))
+
+        n_bits = struct.unpack("Q", arxiu_MKI.read(8))[0]
+        b_dades = arxiu_MKI.read()
+        bits = format(int.from_bytes(b_dades, "big"), "b").zfill(n_bits) if n_bits else ""
+
+    return ruta, b_taula, bits
+    
