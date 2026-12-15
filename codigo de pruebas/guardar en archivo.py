@@ -1,7 +1,5 @@
-with open('Archivos de prueba/imagen prueba.webp', 'rb') as file:
-    prueba = file.read()
+ruta= 'Archivos de prueba'
+nombre= 'nombre.txt'
 
-with open('Archivos de prueba/Archivo comprimido.txt', 'wb') as file:
-    ##file.write(prueba)
-    file.write('holaaa'.encode('utf-8'))
-    file.write('adios'.encode('utf-8'))
+ruta+='/' + nombre 
+print(ruta)

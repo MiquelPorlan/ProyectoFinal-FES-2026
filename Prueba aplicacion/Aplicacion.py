@@ -15,7 +15,10 @@ class App(tk.Tk):## creacion de la clase App con tk.Tk como clase padre, de la q
         
         self.title("Compresor de archivos") ## estas tres son varibles de la clase padre, creadas en super().__init__()
         self.geometry("500x170")
-        self.resizable(False, False)
+        self.resizable(True, False)
+        
+        self.columnconfigure(0, weight=1) 
+        self.rowconfigure(0, weight=1)
         
         self.ruta1 = tk.StringVar()## Estas tres variables las creamos nosotros par poder usarlas en las funciones que hara la app
         self.ruta2 = tk.StringVar()
@@ -23,7 +26,8 @@ class App(tk.Tk):## creacion de la clase App con tk.Tk como clase padre, de la q
         self.estado = tk.StringVar(value="Selecciona un archivo para empezar.") ## son el equivalente a (numero = int(12))
         
         marco = ttk.Frame(self, padding=15) ## crea un contenedor al que llama marco, padding es una especie de sangrado
-        marco.pack(fill="both", expand=True) ## adapta automaticamente el tamaño del marco para que ocupe todo el espacio que puede
+        marco.grid(row=0, column=0, sticky="nsew")  # Cambiado de .pack() a .grid()
+        marco.columnconfigure(1, weight=1)          # Dar peso 1 solo a la columna del Entry para que absorba el espacio extra
         
         ttk.Label(marco, text="Archivo entrada:").grid(row=0, column=0, sticky="w") ## marco es el padre que acabamos de crear
         ttk.Entry(marco, textvariable=self.ruta1, width=45,state="readonly").grid(row=0, column=1, sticky="we", pady=4)
