@@ -3,12 +3,12 @@ import ast
 import heapq
 from collections import Counter
 
-def leerArchivo(ruta):
+def leerArchivo(ruta: str):
     ## leemos en binario para asegurar que se pueda guardar cualquier archivo
     with open(ruta, 'rb') as file:
         return file.read()
 
-def crearTabla(datos):
+def crearTabla(datos: bin):
     
     ## crear el arbol con los datos que tenemos ##
     
@@ -40,7 +40,7 @@ def crearTabla(datos):
     
     return tabla
 
-def comprimirTexto(tabla, datos):
+def comprimirTexto(tabla: tuple, datos: bin):
     datosComprimidos = ''
     codigos = [""] * 256                  # crea una lista con 256 opciones, las mismas qu ¡e posibles simbolos tenemos
     for simbolo, codigo in tabla:         # recorre nuestra tabla y cologa nuestro, indice como un codigo de la posicion a la que equivale ese byte
@@ -50,7 +50,7 @@ def comprimirTexto(tabla, datos):
                 # tambien usamos join para unir los valores que nos devuelve la funcion map a una cadena vacia.           
     return datosComprimidos
 
-def descomprimir(tabla, datos):
+def descomprimir(tabla: tuple, datos:bin):
     inverso = {codigo: simbolo for simbolo, codigo in tabla} #convierte la tabla en un diccionario con el formato --> {codigo: simbolo}
 
     salida = bytearray()                        # salida de bytes recombertidos 
@@ -98,4 +98,10 @@ def llegir_MKI(arxiu: str):
         bits = format(int.from_bytes(b_dades, "big"), "b").zfill(n_bits) if n_bits else ""
 
     return ruta, b_taula, bits
+
+def guardarArchivo(nom: str, ruta: str, datos: bin):
+    ruta += '/' + nom
+    with open(ruta, 'wb') as file:
+        file.write(datos)
+    
     
