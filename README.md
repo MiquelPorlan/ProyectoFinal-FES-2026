@@ -4,6 +4,14 @@
 
 <!-- TODO: añade aquí badges si quieres (Python version, licencia...) -->
 
+## ⬇️ Descarga
+
+[![Descargar aplicación](https://img.shields.io/badge/⬇_Descargar-aplicación_para_Windows-2ea44f?style=for-the-badge)](https://github.com/MiquelPorlan/ProyectoFinal-FES-2026/releases/latest/download/NOMBRE_DEL_ARCHIVO.zip)
+
+También puedes ver todas las versiones en la página de [Releases](https://github.com/MiquelPorlan/ProyectoFinal-FES-2026/releases).
+
+> ⚠️ **Aviso:** Windows SmartScreen o algunos antivirus pueden marcar el ejecutable como sospechoso. Es un falso positivo habitual en programas empaquetados con PyInstaller. Si lo prefieres, puedes ejecutar el código fuente (ver [Uso](#️-uso)).
+
 ## 📖 Descripción
 
 Este proyecto implementa un programa capaz de **comprimir** archivos para reducir su tamaño y **descomprimirlos** recuperando el contenido original.
@@ -65,12 +73,6 @@ python main.py
 
 <!-- TODO: explica cómo elegir comprimir/descomprimir, cómo indicar el archivo y dónde se guarda el resultado. Añade un ejemplo de ejecución real. -->
 
-### Ejemplo
-
-```text
-<!-- TODO: pega aquí una salida real del programa -->
-```
-
 ## 🧪 Pruebas
 
 Puedes probar el programa con los archivos de la carpeta `Archivos de prueba/`.
@@ -91,9 +93,13 @@ El código de pruebas se encuentra en `codigo de pruebas/` y `main prueba.py`.
 
 Las fuentes consultadas para el desarrollo están recogidas en [`Fuentes projecto final.txt`](./Fuentes%20projecto%20final.txt).
 
-## 👤 Autoría
+## 👥 Autores
 
-Proyecto desarrollado por [MiquelPorlan](https://github.com/MiquelPorlan) para la asignatura de Fundamentos de Ingeniería del Software (2026).
+Proyecto desarrollado para la asignatura de Fundamentos de Ingeniería del Software (2026) por:
+
+- [MiquelPorlan](https://github.com/MiquelPorlan)
+- [NOMBRE COLABORADOR 1](https://github.com/USUARIO1)
+- [NOMBRE COLABORADOR 2](https://github.com/USUARIO2)
 
 ## 📄 Licencia
 
