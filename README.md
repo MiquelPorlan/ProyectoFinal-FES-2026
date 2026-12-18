@@ -98,8 +98,9 @@ Las fuentes consultadas para el desarrollo están recogidas en [`Fuentes project
 Proyecto desarrollado para la asignatura de Fundamentos de Ingeniería del Software (2026) por:
 
 - [MiquelPorlan](https://github.com/MiquelPorlan)
-- [NOMBRE COLABORADOR 1](https://github.com/USUARIO1)
-- [NOMBRE COLABORADOR 2](https://github.com/USUARIO2)
+- [Izan Delgado](https://github.com/Izan2903)
+- [Karla Suquia](https://github.com/KarlaItziar
+)
 
 ## 📄 Licencia
 
