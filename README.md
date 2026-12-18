@@ -6,7 +6,7 @@
 
 ## ⬇️ Descarga
 
-[![Descargar aplicación](https://img.shields.io/badge/⬇_Descargar-aplicación_para_Windows-2ea44f?style=for-the-badge)](https://github.com/MiquelPorlan/ProyectoFinal-FES-2026/releases/latest/download/NOMBRE_DEL_ARCHIVO.zip)
+[![Descargar aplicación](https://img.shields.io/badge/⬇_Descargar-aplicación_para_Windows-2ea44f?style=for-the-badge)](https://github.com/MiquelPorlan/ProyectoFinal-FES-2026/releases/latest/download/CompresorMKI.zip)
 
 También puedes ver todas las versiones en la página de [Releases](https://github.com/MiquelPorlan/ProyectoFinal-FES-2026/releases).
 
