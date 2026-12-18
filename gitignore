@@ -1,0 +1,31 @@
+# PyInstaller
+build/
+dist/
+*.spec
+*.manifest
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.eggs/
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# IDEs y editores
+.vscode/
+.idea/
+*.swp
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Ejecutables y paquetes (se publican en Releases, no en el repo)
+*.exe
+*.zip
