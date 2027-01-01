@@ -16,7 +16,7 @@ class App(tk.Tk):## creacion de la clase App con tk.Tk como clase padre, de la q
         
         self.ruta1  = tk.StringVar()## Estas tres variables las creamos nosotros par poder usarlas en las funciones que hara la app
         self.ruta2  = tk.StringVar()
-        self.modo   = tk.StringVar(value="comprimir") ## Stringvar son variables de tkinter para usarlas en widgets esto les asigna un valor inicial y el tipo de la varible
+        self.modo   = tk.StringVar(value="Comprimir") ## Stringvar son variables de tkinter para usarlas en widgets esto les asigna un valor inicial y el tipo de la varible
         self.estado = tk.StringVar(value="Default") ## son el equivalente a (numero = int(12))
     
         self.columnconfigure(0, weight=1) # Permite a las columnas de la ventana a ocupar mas espacio, de normal tienen 0, es decir, no pueden hacerlo, con 1 si que pueden
@@ -57,38 +57,93 @@ class App(tk.Tk):## creacion de la clase App con tk.Tk como clase padre, de la q
         ruta = filedialog.askdirectory(title="Selecciona una carpeta")
         if ruta: ## verificar que no se guarde nada si se cierra la ventana emergente sin seleccionar opcion
             carpeta.set(ruta)
-    
-    def ejecutarPrograma(self): 
-        archivo = self.ruta1.get()   # str: con la ruta del archivo
-        carpeta = self.ruta2.get()   # str: con la ruta de salida
-        modo = self.modo.get()       # str: "Comprimir" o "Descomprimir"
 
-        if not archivo or not carpeta:
-            messagebox.showwarning(title='Aviso', message='Selecciona un archivo y una carpeta.')
-            return
-        
+# Control d'errors
+    def comprobarDestino(self, destino):    ## rep la ruta on volem guardar l'arxiu
+        if not destino.exists():            ## si no hi ha cap arxiu amb aquest nom
+            return destino                  ## es fa servir la ruta tal com està i s'acaba la funció
+
+        respuesta = messagebox.askyesnocancel(                          ## finestra amb els botons Sí, No i Cancel·lar
+                title='Aviso',                                          ## títol de la finestra
+                message='Ya existe un archivo con el mismo nombre.' \
+                '\n\nSí: conservar el nombre añadiendo (1)' \
+                '\nNo: cambiar el nombre')
+
+        if respuesta is None:   ## None vol dir que ha clicat Cancel·lar
+            return None         ## indica que no s'ha de guardar res    
+
+        if respuesta:   ## True vol dir que ha clicat Sí
+            n = 1       ## primer número que provem
+            while True: ## es repeteix fins a trobar un nom lliure
+                nuevo = destino.with_name(f"{destino.stem} ({n}){destino.suffix}")
+                if not nuevo.exists():  ## si aquest nom està lliure
+                    return nuevo        ## es retorna i se surt del bucle
+                n += 1                  ## si està ocupat, provem el número següent
+
+        ## Si arriba aquí, ha clicat No
+        ruta = filedialog.asksaveasfilename(    ## finestra per escriure un altre nom
+            initialdir=destino.parent,          ## s'obre a la carpeta triada
+            initialfile=destino.name,           ## proposa el nom original
+            defaultextension=destino.suffix)    ## afegeix l'extensió si no s'escriu
+        return Path(ruta) if ruta else None     ## retorna la ruta nova, o None si es tanca la finestra
+
+
+    def ejecutarPrograma(self):     ## s'executa quan es clica el botó Ejecutar
+        archivo = self.ruta1.get()  ## llegeix la ruta de l'arxiu d'entrada
+        carpeta = self.ruta2.get()  ## llegeix la ruta de la carpeta de sortida
+        modo = self.modo.get()      ## llegeix l'opció: "Comprimir" o "Descomprimir"
+
+        if not archivo or not carpeta:  ## si algun dels dos camps és buit
+            messagebox.showwarning(     ## mostra un avís
+                title='Aviso', 
+                message='Selecciona un archivo y una carpeta.')
+            return                      ## surt de la funció sense fer res més
+
+        try:                                                                ## intenta executar el codi; si hi ha un error, salta als except
+            if not Path(archivo).is_file():                                 ## si l'arxiu d'entrada no existeix
+                raise ValueError('No se encuentra el archivo')              ## provoquem l'error amb aquest missatge
+            if not Path(carpeta).is_dir():                                  ## si la carpeta de sortida no existeix
+                raise ValueError('Selecciona una ruta de salida valida')    ## provoquem l'error
+
         ## Comprimir Archivos ## 
-        if modo == 'Comprimir':
-            datos = leerArchivo(archivo)
-            tabla = crearTabla(datos)
-            datos = comprimirTexto(tabla,datos)
-            escriu_MKI(carpeta+'/'+Path(archivo).stem+'.MKI', Path(archivo).name,tabla,datos)
-           
-        else :
-        ##Descomprimir Archivo ##    
-            if modo == 'Descomprimir':
-                nombre, tabla, datos = llegir_MKI(archivo)
-                datos = descomprimir(tabla,datos)
-                guardarArchivo(nombre,carpeta,datos)
-            else:    
-        ## nada ##
-                messagebox.showerror(title='Aviso',message='Elige una de las opciones')
+            if modo == 'Comprimir':                                                             ## si s'ha triat comprimir
+                if Path(archivo).suffix.lower() == '.mki':                                      ## si l'extensió ja és .mki
+                        raise ValueError('Archivo ya comprimido')                               ## provoquem l'error 
+                datos = leerArchivo(archivo)                                                    ## llegeix el contingut de l'arxiu
+                tabla = crearTabla(datos)                                                       ## crea la taula de compressió
+                datos = comprimirTexto(tabla,datos)                                             ## comprimeix les dades amb la taula
+                destino = self.comprobarDestino(Path(carpeta) / (Path(archivo).stem + '.MKI'))  ## ruta de sortida, mirant si ja existeix
+                if destino is None:                                                             ## si l'usuari ha cancel·lat
+                    return                                                                      ## surt sense guardar res
+                escriu_MKI(str(destino), Path(archivo).name, tabla, datos)                      ## escriu l'arxiu comprimit
+            
+            ##Descomprimir Archivo ##    
+            elif modo == 'Descomprimir':                                                            ## si s'ha triat descomprimir
+                error_mki = 'No se ha podido descomprimir, selecciona un archivo en formato MKI'    ## missatge que farem servir dos cops
+                if Path(archivo).suffix.lower() != '.mki':      ## si l'extensió no és .mki
+                    raise ValueError(error_mki)                 ## provoquem l'error  
+                try:                                            ## l'extensió pot ser correcta però el contingut no
+                    nombre, tabla, datos = llegir_MKI(archivo)  ## llegeix el nom original, la taula i les dades
+                    datos = descomprimir(tabla,datos)           ## recupera les dades originals
                     
-        guardar_operacion(
-                nombre = Path(archivo).name,
-                operacion = modo,
-                origen = archivo,
-                destino = carpeta   
-            )
-        return 
+                except Exception:                                       ## si falla qualsevol cosa en llegir o descomprimir
+                        raise ValueError(error_mki)                     ## ho convertim en el nostre error
+                destino = self.comprobarDestino(Path(carpeta) / nombre) ## ruta de sortida, mirant si ja existeix
+                    
+                if destino is None:                                        ## si l'usuari ha cancel·lat
+                    return                                                 ## surt sense guardar res
+                guardarArchivo(destino.name, str(destino.parent), datos)   ## guarda l'arxiu descomprimit
+
+        except ValueError as e:                                 ## recull els errors que hem provocat amb raise
+            messagebox.showerror(title='Error', message=str(e)) ## mostra el missatge de l'error
+        
+        else:  ## només s'executa si no hi ha hagut cap error
+
+            guardar_operacion(                      ## apunta l'operació a l'historial
+                    nombre = Path(archivo).name,    ## nom de l'arxiu d'entrada
+                    operacion = modo,               ## comprimir o descomprimir
+                    origen = archivo,               ## ruta d'on venia
+                    destino = carpeta               ## carpeta on s'ha guardat   
+                )
+            return 
 App().mainloop()        
