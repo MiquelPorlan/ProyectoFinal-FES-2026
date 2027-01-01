@@ -6,29 +6,20 @@ import sqlite3
 from datetime import datetime
 import tkinter as tk
 from tkinter import ttk
-# from zipfile import Path
+from pathlib import Path
 
-## Control d'errors
-from pathlib import Path   # Path per treballar amb rutes
-
-#def leerArchivo(ruta: str):
-    ## leemos en binario para asegurar que se pueda guardar cualquier archivo
-    #with open(ruta, 'rb') as file:
-        #return file.read()
-
-## Control d'errors
 def leerArchivo(ruta: str):
-    try:                                    # intentem llegir l'arxiu
-        with open(ruta, 'rb') as file:      # l'obrim en binari
-            return file.read()              # retornem el contingut
-    except OSError:                         # sense permisos, bloquejat, etc.
-        raise ValueError('No se puede leer el archivo')   # el main mostrarà aquest missatge
+    try:                                                    # intentem llegir l'arxiu
+        with open(ruta, 'rb') as file:                      # l'obrim en binari
+            return file.read()                              # retornem el contingut
+    except OSError:                                         # sense permisos, bloquejat, etc.
+        raise ValueError('No se puede leer el archivo')     # el main mostrarà aquest missatge
 
 def crearTabla(datos: bin):
 
     ## Control d'errors
-    if not datos:                                     # l'arxiu està buit
-        raise ValueError('El archivo está vacío')     # no hi ha res a comprimir
+    if not datos:                                           # l'arxiu està buit
+        raise ValueError('El archivo está vacío')           # no hi ha res a comprimir
    
     ## crear el arbol con los datos que tenemos ##
     
@@ -66,7 +57,7 @@ def crearTabla(datos: bin):
 
 def comprimirTexto(tabla: tuple, datos: bin):
     datosComprimidos = ''
-    codigos = [""] * 256                  # crea una lista con 256 opciones, las mismas qu ¡e posibles simbolos tenemos
+    codigos = [""] * 256                  # crea una lista con 256 opciones, las mismas que posibles simbolos tenemos
     for simbolo, codigo in tabla:         # recorre nuestra tabla y cologa nuestro, indice como un codigo de la posicion a la que equivale ese byte
         codigos[simbolo] = codigo
     datosComprimidos = "".join(map(codigos.__getitem__, datos)) 
@@ -113,19 +104,6 @@ def escriu_MKI(arxiu: str, nom: str, taula: list, dades: str):
     except OSError:                                         ## no es pot escriure
         raise ValueError('No se ha podido guardar el archivo')
     
-    
-    # with open(arxiu, "wb") as arxiu_MKI:
-    #     arxiu_MKI.write(b"MKI")
-
-    #     arxiu_MKI.write(struct.pack("I", len(b_ruta)))
-    #     arxiu_MKI.write(b_ruta)
-
-    #     arxiu_MKI.write(struct.pack("I", len(b_taula)))
-    #     arxiu_MKI.write(b_taula)
-
-    #     arxiu_MKI.write(struct.pack("Q", n_bits))   # nº de bits válidos (el último byte puede ir incompleto)
-    #     arxiu_MKI.write(b_dades)
-        
 def llegir_MKI(arxiu: str):
     with open(arxiu, "rb") as arxiu_MKI:
         if arxiu_MKI.read(3) != b"MKI":
@@ -152,12 +130,7 @@ def llegir_MKI(arxiu: str):
 
     return nom, b_taula, bits
 
-# def guardarArchivo(nom: str, ruta: str, datos: bin):
-#     ruta += '/' + nom
-#     with open(ruta, 'wb') as file:
-#         file.write(datos)
 
-## Control d'errors
 def guardarArchivo(nom: str, ruta: str, datos: bin):
     ruta += '/' + nom                       # ruta completa
     try:                                    # intentem escriure
